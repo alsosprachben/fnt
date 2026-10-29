@@ -24,6 +24,15 @@ SPACING="c"        # c, m or p
 BASELINE=2         # y position of the baseline
 
 test -e $FONT/Settings && . $FONT/Settings
+if test -z "$FACE_NAME"
+then
+	case "$SLANT" in
+	i) FACE_NAME="$NAME $WEIGHT italic" ;;
+	o) FACE_NAME="$NAME $WEIGHT oblique" ;;
+	*) FACE_NAME="$NAME $WEIGHT" ;;
+	esac
+fi
+
 
 D=${FONT##*/}
 W=${D%x*}
@@ -35,10 +44,11 @@ FONT -$FOUNDRY-$NAME-$WEIGHT-$SLANT-$SETWIDTH--$H-$(($H * 10))-75-75-$SPACING-$(
 SIZE $H 75 75
 FONTBOUNDINGBOX $W $H 0 -$BASELINE
 
-STARTPROPERTIES 20
+STARTPROPERTIES 21
 FONTNAME_REGISTRY ""
 FOUNDRY "$FOUNDRY"
 FAMILY_NAME "$NAME"
+FACE_NAME "$FACE_NAME"
 WEIGHT_NAME "$WEIGHT"
 SLANT "$SLANT"
 SETWIDTH_NAME "$SETWIDTH"
