@@ -37,6 +37,8 @@ fi
 D=${FONT##*/}
 W=${D%x*}
 H=${D#*x}
+BITS=$(( (W + 7) / 8 * 8 ))   # BDF rows are padded to whole bytes
+DIGITS=$(( BITS / 4 ))
 
 cat << EOI
 STARTFONT 2.1
@@ -86,7 +88,7 @@ do
 	CODE=$(printf "%d" "0x${G#*U+}")
 	echo STARTCHAR "U+${G}"
 	echo ENCODING $CODE
-	echo SWIDTH 960 0
+	echo SWIDTH $((W * 160)) 0
 	echo DWIDTH $W 0
 	echo BBX $W $H 0 -$BASELINE
 	echo BITMAP
@@ -95,12 +97,12 @@ do
 	{
 		hex = 0;
 		split(\$0, chars, \"\")
-		for (i=1; i<=8; i++)
+		for (i=1; i<=$BITS; i++)
 			if (chars[i] == \"x\")
 				hex = hex * 2 + 1;
 			else
 				hex = hex * 2;
-		printf \"%02X\\n\", hex
+		printf \"%0${DIGITS}X\\n\", hex
 	}
 	" "${FONT}/${path}"
 
